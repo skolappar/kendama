@@ -1,4 +1,38 @@
-# Kendama — kula i kopp
+# Kendama
+
+Kendama is a learning app for children on [Skolappar](https://www.skolappar.org).
+
+## Play it
+
+**https://kendama.skolappar.org/** – free, no account, works on a tablet, a phone and a computer.
+In the catalogue: https://www.skolappar.org/app/kendama
+
+> Barnet sveper upp kulan och flyttar kendaman så att koppen står där kulan faller ner. Övar att följa en rörelse, uppskatta kraft och förutse var något landar.
+
+## About Skolappar
+
+[Skolappar](https://www.skolappar.org) (formerly skolappar.com) is a free catalogue of learning apps for
+children, made by parents who build apps for their own children with their AI agents. The apps are open
+source: free to play, free to share and free to build on.
+
+## Build your own
+
+Connect your AI agent (Claude, ChatGPT, Hermes, Cursor …) to **`https://www.skolappar.org/mcp`**. It gets the
+build guide, ready-made starters, Kotten the mascot and the checks, and it submits the finished app for review.
+
+Publish the app wherever you like:
+
+- **[Shipholm](https://shipholm.com)** is made for it – your agent publishes in one step, a push to `main` is
+  the deploy, it runs in Europe and small apps are free. It also gives the app recorded Swedish voices,
+  pictures in Skolappar's style and AI of its own.
+- **Vercel, Netlify** or any other web host works just as well – Skolappar only needs a public https address.
+
+## Lgr22
+
+- Idrott och hälsa årskurs 1–3, Rörelse: ”Motoriska grundformer med och utan olika redskap. Deras sammansatta former.” (IDH.1-3.1.1)
+- Idrott och hälsa årskurs 1–3, Rörelse: ”Lekar och andra enkla rörelseaktiviteter, inomhus och utomhus.” (IDH.1-3.1.2)
+
+## About this app
 
 Svenskt lekspel för barn 4–7 år. Kulan hänger i ett snöre från kendaman och vilar på bordet:
 barnet sveper upp den, följer den med blicken och flyttar kendaman så att koppen står under
@@ -58,3 +92,7 @@ barnet kan därför aldrig få ett oväntat svar.
 - Riktiga `PointerEvent`: svep på kulan startar kastet, drag flyttar kendaman.
 - Röst: 14 filer, `new Audio('ljud/kendama-01.mp3')` spelas efter första trycket, `__errs` tom.
 - Ingen `speechSynthesis` någonstans i appen.
+
+## License
+
+MIT – free to use, share and change. See [LICENSE](LICENSE).
