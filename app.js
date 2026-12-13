@@ -249,6 +249,9 @@ function konfetti(x, y, n) {
 
 /* ---------------- spel ---------------- */
 function niva() { return NIVÅER[clamp(G.runda, 0, ANTAL - 1)]; }
+/* sideways speeds are in px/s for a wide screen: on a phone the wind blew the ball half the
+   screen and out of the cup's reach, so they shrink with the width */
+function sidSkala() { return Math.min(1, W / 900); }
 
 function nyRunda() {
   const n = niva();
@@ -297,7 +300,7 @@ function kasta(len, dx) {
   const v0 = V0_MIN + f * V0_SPANN;
   const dirx = clamp(dx / Math.max(len, 1), -0.6, 0.6);
   const b = G.ball;
-  b.vx = dirx * 420 + niva().drift;
+  b.vx = (dirx * 420 + niva().drift) * sidSkala();
   b.vy = -v0;
   b.state = 'fly';
   b.tappad = false; b.topp = b.y;
@@ -397,7 +400,8 @@ function stegBall(dt) {
   b.vy += GRAV * dt;
   b.y += b.vy * dt;
   b.x += b.vx * dt;
-  b.x = clamp(b.x, L.pad + L.ballR * 0.5, W - L.pad - L.ballR * 0.5);
+  /* the ball stays where the cup can reach it (the screen edge was out of its reach) */
+  b.x = clamp(b.x, L.trackMin, L.trackMax);
   const bot = b.y + L.ballR;
   if (b.vy < 0) b.topp = Math.min(b.topp == null ? b.y : b.topp, b.y);
 
@@ -647,7 +651,7 @@ function drawSikte() {
   const dx = d.x - d.x0;
   const dirx = clamp(dx / Math.max(len, 1), -0.6, 0.6);
   let x = G.ball.x, y = G.ball.y;
-  let vx = dirx * 420 + niva().drift, vy = -v0;
+  let vx = (dirx * 420 + niva().drift) * sidSkala(), vy = -v0;
   const dt = 1 / 60;
   const plan = mal().plan;
   for (let i = 0; i < 120; i++) {
